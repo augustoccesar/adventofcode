@@ -2,14 +2,14 @@
 
 # 🎄🎅 Advent of Code 🎅🎄
 
-[2025](#user-content-2025-expanded) | [2024](#user-content-2024-expanded) | [2023](#user-content-2023-expanded) | [2022](#user-content-2022-expanded) | [2021](#user-content-2021-expanded) | [2020](#user-content-2020-expanded) | [2019](#user-content-2019-expanded) | [2018](#user-content-2018-expanded) | [2016](#user-content-2016-expanded) | [2015](#user-content-2015-expanded)
+[2026](#user-content-2026-expanded) | [2025](#user-content-2025-expanded) | [2024](#user-content-2024-expanded) | [2023](#user-content-2023-expanded) | [2022](#user-content-2022-expanded) | [2021](#user-content-2021-expanded) | [2020](#user-content-2020-expanded) | [2019](#user-content-2019-expanded) | [2018](#user-content-2018-expanded) | [2016](#user-content-2016-expanded) | [2015](#user-content-2015-expanded)
 
 ## Stats
 
-**Total AoC days**: _237_</br>
-**Total days done**: _132_
+**Total AoC days**: _249_</br>
+**Total days done**: _133_
 
-- <img src="resources/icons/rust.svg" width="20" height="20"> **Rust**: _41 days_ (31%)
+- <img src="resources/icons/rust.svg" width="20" height="20"> **Rust**: _42 days_ (32%)
 - <img src="resources/icons/golang.svg" width="20" height="20"> **Golang**: _25 days_ (19%)
 - <img src="resources/icons/java.svg" width="20" height="20"> **Java**: _17 days_ (13%)
 - <img src="resources/icons/ruby.svg" width="20" height="20"> **Ruby**: _15 days_ (11%)
@@ -18,6 +18,25 @@
 - <img src="resources/icons/typescript.svg" width="20" height="20"> **Typescript**: _10 days_ (8%)
 
 ## Calendars
+
+<details>
+
+<summary><h3>2026</h3></summary>
+
+<div id="2026-expanded">
+
+<a href="https://adventofcode.com/2026">See on AoC website</a>
+
+| | | | | |
+| :---: | :---: | :---: | :---: | :---: |
+| [01](https://adventofcode.com/2026/day/1) | [02](https://adventofcode.com/2026/day/2) | [03](https://adventofcode.com/2026/day/3) | [04](https://adventofcode.com/2026/day/4) | [05](https://adventofcode.com/2026/day/5) |
+|<a href="/rust/src/y2026/d01.rs"><img src="resources/icons/rust.svg" width="20" height="20"></a>|—|—|—|—|
+| [06](https://adventofcode.com/2026/day/6) | [07](https://adventofcode.com/2026/day/7) | [08](https://adventofcode.com/2026/day/8) | [09](https://adventofcode.com/2026/day/9) | [10](https://adventofcode.com/2026/day/10) |
+|—|—|—|—|—|
+| [11](https://adventofcode.com/2026/day/11) | [12](https://adventofcode.com/2026/day/12) |
+|—|—|
+</div>
+</details>
 
 <details>
 

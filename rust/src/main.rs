@@ -5,6 +5,7 @@ use clap::Parser;
 mod y2016;
 mod y2023;
 mod y2025;
+mod y2026;
 // CODEGEN:year_module
 
 pub trait Day {
@@ -84,6 +85,7 @@ fn main() {
         ((2025, 10), Box::new(y2025::d10::Day10 {}) as Box<dyn Day>),
         ((2025, 11), Box::new(y2025::d11::Day11 {}) as Box<dyn Day>),
         ((2025, 12), Box::new(y2025::d12::Day12 {}) as Box<dyn Day>),
+        ((2026, 1), Box::new(y2026::d01::Day01 {}) as Box<dyn Day>),
         // CODEGEN:day_map
     ]);
 
