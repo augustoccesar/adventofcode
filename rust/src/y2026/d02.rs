@@ -21,17 +21,7 @@ impl Day for Day02 {
         let mut steps = 0;
 
         for target_waypoint in self.read_default_input().chars() {
-            let curr_idx = waypoint_idx(curr_waypoint);
-            let target_idx = waypoint_idx(target_waypoint);
-
-            if target_idx == curr_idx {
-                steps += 6;
-            } else if target_idx < curr_idx {
-                steps += (5 - curr_idx) + (1 + target_idx);
-            } else if target_idx > curr_idx {
-                steps += target_idx - curr_idx;
-            }
-
+            steps += waypoint_distance(curr_waypoint, target_waypoint);
             curr_waypoint = target_waypoint;
         }
 
