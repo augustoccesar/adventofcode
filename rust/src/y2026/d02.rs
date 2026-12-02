@@ -28,7 +28,6 @@ impl Day for Day02 {
     fn part_two(&self) -> String {
         let mut available_waypoints: HashMap<char, usize> = HashMap::new();
         let program = self.read_default_input();
-        let program_len = program.len();
 
         for waypoint in program.chars() {
             available_waypoints
@@ -40,7 +39,7 @@ impl Day for Day02 {
         let mut curr_waypoint = 'r';
         let mut steps = 0;
 
-        for _ in 0..program_len {
+        for _ in 0..program.len() {
             let mut furtherst = ('-', 0);
 
             for (waypoint, available) in &available_waypoints {
