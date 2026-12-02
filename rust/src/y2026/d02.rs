@@ -1,7 +1,4 @@
-use std::{
-    cmp::Ordering,
-    collections::{HashMap, hash_map},
-};
+use std::{cmp::Ordering, collections::HashMap};
 
 use crate::Day;
 
@@ -34,14 +31,10 @@ impl Day for Day02 {
         let program_len = program.len();
 
         for waypoint in program.chars() {
-            match available_waypoints.entry(waypoint) {
-                hash_map::Entry::Occupied(mut occupied_entry) => {
-                    *(occupied_entry.get_mut()) += 1;
-                }
-                hash_map::Entry::Vacant(vacant_entry) => {
-                    vacant_entry.insert(1);
-                }
-            }
+            available_waypoints
+                .entry(waypoint)
+                .and_modify(|entry| *entry += 1)
+                .or_insert(1);
         }
 
         let mut curr_waypoint = 'r';
@@ -64,9 +57,9 @@ impl Day for Day02 {
             steps += furtherst.1;
             curr_waypoint = furtherst.0;
 
-            *(available_waypoints
-                .get_mut(&furtherst.0)
-                .expect("Waypoint should exist")) -= 1;
+            available_waypoints
+                .entry(furtherst.0)
+                .and_modify(|entry| *entry -= 1);
         }
 
         steps.to_string()
