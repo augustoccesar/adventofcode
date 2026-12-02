@@ -7,15 +7,15 @@
 ## Stats
 
 **Total AoC days**: _249_</br>
-**Total days done**: _133_
+**Total days done**: _134_
 
-- <img src="resources/icons/rust.svg" width="20" height="20"> **Rust**: _42 days_ (32%)
+- <img src="resources/icons/rust.svg" width="20" height="20"> **Rust**: _43 days_ (32%)
 - <img src="resources/icons/golang.svg" width="20" height="20"> **Golang**: _25 days_ (19%)
 - <img src="resources/icons/java.svg" width="20" height="20"> **Java**: _17 days_ (13%)
 - <img src="resources/icons/ruby.svg" width="20" height="20"> **Ruby**: _15 days_ (11%)
-- <img src="resources/icons/csharp.svg" width="20" height="20"> **C#**: _14 days_ (11%)
-- <img src="resources/icons/python.svg" width="20" height="20"> **Python**: _10 days_ (8%)
-- <img src="resources/icons/typescript.svg" width="20" height="20"> **Typescript**: _10 days_ (8%)
+- <img src="resources/icons/csharp.svg" width="20" height="20"> **C#**: _14 days_ (10%)
+- <img src="resources/icons/python.svg" width="20" height="20"> **Python**: _10 days_ (7%)
+- <img src="resources/icons/typescript.svg" width="20" height="20"> **Typescript**: _10 days_ (7%)
 
 ## Calendars
 
@@ -30,7 +30,7 @@
 | | | | | |
 | :---: | :---: | :---: | :---: | :---: |
 | [01](https://adventofcode.com/2026/day/1) | [02](https://adventofcode.com/2026/day/2) | [03](https://adventofcode.com/2026/day/3) | [04](https://adventofcode.com/2026/day/4) | [05](https://adventofcode.com/2026/day/5) |
-|<a href="/rust/src/y2026/d01.rs"><img src="resources/icons/rust.svg" width="20" height="20"></a>|—|—|—|—|
+|<a href="/rust/src/y2026/d01.rs"><img src="resources/icons/rust.svg" width="20" height="20"></a>|<a href="/rust/src/y2026/d02.rs"><img src="resources/icons/rust.svg" width="20" height="20"></a>|—|—|—|
 | [06](https://adventofcode.com/2026/day/6) | [07](https://adventofcode.com/2026/day/7) | [08](https://adventofcode.com/2026/day/8) | [09](https://adventofcode.com/2026/day/9) | [10](https://adventofcode.com/2026/day/10) |
 |—|—|—|—|—|
 | [11](https://adventofcode.com/2026/day/11) | [12](https://adventofcode.com/2026/day/12) |
