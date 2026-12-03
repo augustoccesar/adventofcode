@@ -17,18 +17,26 @@ impl Day for Day03 {
         let map = Map::parse(&self.read_default_input());
 
         let mut result = 0;
-        for tree_pos in map.all_trees().iter() {
-            result += count_squares(tree_pos, &map);
+        for tree_pos in map.trees_positions.iter() {
+            result += count_squares_1(tree_pos, &map);
         }
 
         result.to_string()
     }
 
     fn part_two(&self) -> String {
-        "-".to_owned()
+        let map = Map::parse(&self.read_default_input());
+
+        let mut result = 0;
+        for tree_pos in map.trees_positions.iter() {
+            result += count_squares_2(tree_pos, &map);
+        }
+
+        result.to_string()
     }
 }
 
+#[derive(Debug)]
 struct Pos {
     x: usize,
     y: usize,
@@ -44,6 +52,8 @@ impl From<(usize, usize)> for Pos {
 }
 
 struct Map {
+    pub trees_positions: Vec<Pos>,
+
     inner: Vec<Vec<bool>>,
 }
 
@@ -52,12 +62,14 @@ impl Map {
         let lines: Vec<&str> = input.lines().collect();
 
         let mut map: Vec<Vec<bool>> = vec![vec![false; lines[0].len()]; lines.len()];
+        let mut trees_positions = vec![];
 
         for (y, line) in lines.iter().enumerate() {
             for (x, item) in line.chars().enumerate() {
                 let value = if item == '.' {
                     false
                 } else if item == '#' {
+                    trees_positions.push((x, y).into());
                     true
                 } else {
                     unreachable!()
@@ -67,20 +79,10 @@ impl Map {
             }
         }
 
-        Self { inner: map }
-    }
-
-    pub fn all_trees(&self) -> Vec<Pos> {
-        let mut trees_positions = vec![];
-        for (y, rows) in self.inner.iter().enumerate() {
-            for (x, is_tree) in rows.iter().enumerate() {
-                if *is_tree {
-                    trees_positions.push((x, y).into());
-                }
-            }
+        Self {
+            inner: map,
+            trees_positions,
         }
-
-        trees_positions
     }
 
     pub fn get(&self, pos: &Pos) -> bool {
@@ -100,7 +102,7 @@ impl Map {
     }
 }
 
-fn count_squares(pos: &Pos, map: &Map) -> usize {
+fn count_squares_1(pos: &Pos, map: &Map) -> usize {
     if pos.x == map.width() - 1 {
         return 0;
     }
@@ -118,6 +120,50 @@ fn count_squares(pos: &Pos, map: &Map) -> usize {
         if vertices
             .iter()
             .all(|vertice| map.valid_position(vertice) && map.get(vertice))
+        {
+            result += 1;
+        }
+    }
+
+    result
+}
+
+fn count_squares_2(pos: &Pos, map: &Map) -> usize {
+    let possible_right_vertices = map
+        .trees_positions
+        .iter()
+        .filter(|tree_pos| tree_pos.x > pos.x && tree_pos.y >= pos.y)
+        .collect::<Vec<&Pos>>();
+
+    let mut result = 0;
+    for possible_right_vertice in possible_right_vertices {
+        let x_modifier = possible_right_vertice.x - pos.x;
+        let y_modifier = possible_right_vertice.y - pos.y;
+
+        let Some(diagonal_x) = possible_right_vertice.x.checked_sub(y_modifier) else {
+            continue;
+        };
+        let Some(diagonal_y) = possible_right_vertice.y.checked_add(x_modifier) else {
+            continue;
+        };
+        let diagonal_vertice: Pos = (diagonal_x, diagonal_y).into();
+
+        let Some(bottom_x) = diagonal_vertice.x.checked_sub(x_modifier) else {
+            continue;
+        };
+        let Some(bottom_y) = diagonal_vertice.y.checked_sub(y_modifier) else {
+            continue;
+        };
+        let bottom_vertice: Pos = (bottom_x, bottom_y).into();
+
+        if [
+            pos,
+            possible_right_vertice,
+            &diagonal_vertice,
+            &bottom_vertice,
+        ]
+        .iter()
+        .all(|vertice| map.valid_position(*vertice) && map.get(*vertice))
         {
             result += 1;
         }
