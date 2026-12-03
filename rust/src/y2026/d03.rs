@@ -156,14 +156,9 @@ fn count_squares_2(pos: &Pos, map: &Map) -> usize {
         };
         let bottom_vertice: Pos = (bottom_x, bottom_y).into();
 
-        if [
-            pos,
-            possible_right_vertice,
-            &diagonal_vertice,
-            &bottom_vertice,
-        ]
-        .iter()
-        .all(|vertice| map.valid_position(*vertice) && map.get(*vertice))
+        if [&diagonal_vertice, &bottom_vertice]
+            .iter()
+            .all(|vertice| map.valid_position(*vertice) && map.get(*vertice))
         {
             result += 1;
         }
