@@ -85,7 +85,7 @@ impl Map {
         }
     }
 
-    pub fn get(&self, pos: &Pos) -> bool {
+    pub fn is_tree(&self, pos: &Pos) -> bool {
         self.inner[pos.y][pos.x]
     }
 
@@ -119,7 +119,7 @@ fn count_squares_1(pos: &Pos, map: &Map) -> usize {
 
         if vertices
             .iter()
-            .all(|vertice| map.valid_position(vertice) && map.get(vertice))
+            .all(|vertice| map.valid_position(vertice) && map.is_tree(vertice))
         {
             result += 1;
         }
@@ -158,7 +158,7 @@ fn count_squares_2(pos: &Pos, map: &Map) -> usize {
 
         if [&diagonal_vertice, &bottom_vertice]
             .iter()
-            .all(|vertice| map.valid_position(*vertice) && map.get(*vertice))
+            .all(|vertice| map.valid_position(*vertice) && map.is_tree(*vertice))
         {
             result += 1;
         }
