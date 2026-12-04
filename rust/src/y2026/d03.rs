@@ -70,6 +70,7 @@ impl Map {
                     false
                 } else if item == '#' {
                     trees_positions.push((x, y).into());
+
                     true
                 } else {
                     unreachable!()
@@ -158,7 +159,7 @@ fn count_squares_2(pos: &Pos, map: &Map) -> usize {
 
         if [&diagonal_vertice, &bottom_vertice]
             .iter()
-            .all(|vertice| map.valid_position(*vertice) && map.is_tree(*vertice))
+            .all(|vertice| map.valid_position(vertice) && map.is_tree(vertice))
         {
             result += 1;
         }
