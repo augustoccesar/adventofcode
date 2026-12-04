@@ -23,7 +23,9 @@ impl Day for Day04 {
     }
 
     fn part_two(&self) -> String {
-        "-".to_owned()
+        let barcode = self.read_default_input().replace("\n", "");
+
+        min_instructions(&barcode).to_string()
     }
 }
 
