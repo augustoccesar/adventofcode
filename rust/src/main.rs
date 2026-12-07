@@ -89,6 +89,7 @@ fn main() {
         ((2026, 2), Box::new(y2026::d02::Day02 {}) as Box<dyn Day>),
         ((2026, 3), Box::new(y2026::d03::Day03 {}) as Box<dyn Day>),
         ((2026, 4), Box::new(y2026::d04::Day04 {}) as Box<dyn Day>),
+        ((2026, 7), Box::new(y2026::d07::Day07 {}) as Box<dyn Day>),
         // CODEGEN:day_map
     ]);
 
